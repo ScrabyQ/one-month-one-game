@@ -111,11 +111,11 @@ npm run generate:artwork # пересоздать OG-карточки и MyIndie
 
 ### Раунд 003 — ноябрь 2026
 
-Раунд `2026-11` подготовлен на 1–30 ноября 2026, время московское (`UTC+3`). Страницы `/jam/2026-11/` и `/ru/jam/2026-11/` создаются автоматически. Тема пока имеет статус `pending`, а snapshot в `src/data/generated/2026-11.json` содержит пустой список игр без выдуманной статистики.
+Раунд `2026-11` проходит 1–30 ноября 2026, время московское (`UTC+3`). Страницы `/jam/2026-11/` и `/ru/jam/2026-11/` создаются автоматически. Объявленная тема — **Текст = зло** / **Text = Evil** (`themeState: "announced"`). Сохранённый в репозитории snapshot `src/data/generated/2026-11.json` содержит пустой список игр без выдуманной статистики.
 
 Обе площадки включены (`enabled: true`): itch.io использует джем `one-month-one-game-3` с `jamId: 421092`, MyIndie — alias `odin-mesyac-odna-igra-2_r4z`. Полные ссылки находятся в `src/config/jams.ts`; кнопки участия ведут на соответствующие джемы, а синхронизация получает данные с обеих площадок. Регистрация открыта с 15 октября 2026, 00:00 МСК (`registrationStartsAt`), поэтому до старта третьего раунда на главной показывается уведомление об открытой регистрации.
 
-Для объявления темы заполните `content.en.theme` и `content.ru.theme`, установите `themeState: "announced"` и пересоздайте карточки:
+Тема задана в `content.en.theme` и `content.ru.theme`. Чтобы пересоздать картинки раунда и обновить данные площадок:
 
 ```bash
 npm run generate:artwork
@@ -123,7 +123,7 @@ npm run generate:theme -- --round 3
 npm run sync
 ```
 
-OG-карточки, MyIndie-баннеры и заглушки темы уже находятся в `public/og/{en,ru}/round-003.png`, `public/myindie/{en,ru}/round-003.png` и `public/themes/{en,ru}/round-003.png`. Карточку участников можно создать через `npm run generate:participants -- --round 3`, когда появится реальная статистика.
+OG-карточки, MyIndie-баннеры и карточки объявленной темы находятся в `public/og/{en,ru}/round-003.png`, `public/myindie/{en,ru}/round-003.png` и `public/themes/{en,ru}/round-003.png`. Карточку участников можно создать через `npm run generate:participants -- --round 3`, когда появится реальная статистика.
 
 ### Конфигурация раунда
 

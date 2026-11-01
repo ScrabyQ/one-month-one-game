@@ -111,11 +111,11 @@ All image generators use `scripts/lib/artwork-renderer.ts` and the font files in
 
 ### Round 003 — November 2026
 
-Round `2026-11` is prepared for November 1–30, 2026, in Moscow time (`UTC+3`). The `/jam/2026-11/` and `/ru/jam/2026-11/` pages are generated automatically. Its theme is `pending`, and `src/data/generated/2026-11.json` contains an empty game list without invented stats.
+Round `2026-11` runs November 1–30, 2026, in Moscow time (`UTC+3`). The `/jam/2026-11/` and `/ru/jam/2026-11/` pages are generated automatically. Its announced theme is **Text = Evil** / **Текст = зло** (`themeState: "announced"`). The checked-in snapshot at `src/data/generated/2026-11.json` contains an empty game list without invented stats.
 
 Both platforms are enabled (`enabled: true`): itch.io uses `one-month-one-game-3` with `jamId: 421092`, and MyIndie uses the alias `odin-mesyac-odna-igra-2_r4z`. Full URLs are configured in `src/config/jams.ts`; participation buttons link to these jams and synchronization fetches data from both platforms. Registration opens on October 15, 2026, at 00:00 Moscow time (`registrationStartsAt`), so the homepage shows the registration announcement until round 003 starts.
 
-To announce the theme, fill in `content.en.theme` and `content.ru.theme`, set `themeState: "announced"`, and regenerate the cards:
+The theme is configured in `content.en.theme` and `content.ru.theme`. To regenerate the round artwork and refresh provider data:
 
 ```bash
 npm run generate:artwork
@@ -123,7 +123,7 @@ npm run generate:theme -- --round 3
 npm run sync
 ```
 
-OG cards, MyIndie banners, and theme placeholders are already in `public/og/{en,ru}/round-003.png`, `public/myindie/{en,ru}/round-003.png`, and `public/themes/{en,ru}/round-003.png`. Generate a participant card with `npm run generate:participants -- --round 3` once real stats are available.
+OG cards, MyIndie banners, and announced-theme cards are in `public/og/{en,ru}/round-003.png`, `public/myindie/{en,ru}/round-003.png`, and `public/themes/{en,ru}/round-003.png`. Generate a participant card with `npm run generate:participants -- --round 3` once real stats are available.
 
 ### Round configuration
 
