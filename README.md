@@ -98,8 +98,9 @@ npm run build       # production static build
 npm run preview     # preview the production build
 npm run generate:og # regenerate all localized OG cards
 npm run generate:myindie # regenerate all localized MyIndie banners
+npm run generate:itch # regenerate itch.io covers for illustrated rounds
 npm run generate:theme -- --round 2 # generate the selected round's theme card
-npm run generate:artwork # regenerate OG cards and MyIndie banners
+npm run generate:artwork # regenerate OG cards, MyIndie banners, and itch.io covers
 ```
 
 Add `--locale en` or `--locale ru` to generate one language; otherwise the theme-card generator writes both localized PNGs to `public/themes/`.
@@ -175,7 +176,7 @@ Canonical round metadata lives in [`src/config/jams.ts`](src/config/jams.ts). Ad
 
 The selection helpers are `getActiveRound`, `getRegistrationOpenRound`, and `getFinishedRounds`. The first two return independent round entities, so the current showcase can remain active while registration for the next round is already available.
 
-Run `npm run generate:og` after changing the configured rounds to generate one 1200×630 PNG for every locale and round under `public/og/en/` and `public/og/ru/`. Run `npm run generate:myindie` for 1200×400 MyIndie banners with a centered 700×400 safe area under `public/myindie/en/` and `public/myindie/ru/`. `npm run generate:artwork` runs both generators. The generators are config-driven and accept no ad-hoc artwork metadata flags.
+Run `npm run generate:og` after changing the configured rounds to generate one 1200×630 PNG for every locale and round under `public/og/en/` and `public/og/ru/`. Run `npm run generate:myindie` for 1400×600 MyIndie banners with a centered 700 px wide safe area under `public/myindie/en/` and `public/myindie/ru/`. Add an optional transparent PNG at `scripts/assets/round-artwork/round-NNN.png` to illustrate a round's OG cards and MyIndie banners. For those rounds, `npm run generate:itch` exports a 630×500 English cover to `public/itch/`. `npm run generate:artwork` runs all three generators.
 
 The normal order for adding a round is:
 
@@ -228,7 +229,7 @@ The workflow is in `.github/workflows/deploy.yml` and runs:
 - manually through `workflow_dispatch`;
 - every three hours on a schedule.
 
-It generates localized OG cards and MyIndie banners, checks the project, synchronizes data, builds the static site, and deploys it.
+It generates localized OG cards, MyIndie banners, and itch.io covers, checks the project, synchronizes data, builds the static site, and deploys it.
 
 After pushing to GitHub:
 

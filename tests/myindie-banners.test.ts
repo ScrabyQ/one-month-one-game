@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import sharp from "sharp";
 import { jams } from "../src/config/jams";
 import { SUPPORTED_LOCALES } from "../src/lib/i18n";
 import { getRoundMyIndieBanner } from "../src/lib/jams/presentation";
+import { renderArtworkPng } from "../scripts/lib/artwork-renderer";
 import { getRoundArtwork } from "../scripts/lib/round-artwork";
 import {
   CRITICAL_TEXT_LAYOUT,
@@ -11,6 +13,7 @@ import {
   getMyIndieBannerDefinitions,
   HEIGHT,
   MASCOT_LAYOUT,
+  MAX_FILE_SIZE_BYTES,
   SAFE_AREA_RIGHT,
   SAFE_AREA_WIDTH,
   SAFE_AREA_X,
@@ -19,17 +22,19 @@ import {
 } from "../scripts/generate-myindie-banners";
 
 describe("localized MyIndie banner definitions", () => {
-  it("uses the fixed canvas and centered safe area", () => {
-    expect(WIDTH).toBe(1200);
-    expect(HEIGHT).toBe(400);
+  it("renders a banner at the required size with a centered safe area", async () => {
+    expect(WIDTH).toBe(1400);
+    expect(HEIGHT).toBe(600);
     expect(SAFE_AREA_WIDTH).toBe(700);
-    expect(SAFE_AREA_X).toBe(250);
-    expect(SAFE_AREA_RIGHT).toBe(950);
+    expect(SAFE_AREA_X).toBe(WIDTH - SAFE_AREA_RIGHT);
 
-    const banner = getMyIndieBannerDefinitions()[0];
-    expect(banner && createMyIndieBannerSvg(banner)).toContain(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">',
+    const banner = getMyIndieBannerDefinitions().find(
+      ({ round, locale }) => round === 4 && locale === "ru",
     );
+    if (!banner) throw new Error("Expected the Russian banner for round 004");
+    const png = renderArtworkPng(createMyIndieBannerSvg(banner));
+    expect(await sharp(png).metadata()).toMatchObject({ format: "png", width: 1400, height: 600 });
+    expect(png.byteLength).toBeLessThan(MAX_FILE_SIZE_BYTES);
   });
 
   it("creates one banner for every configured round and supported locale", () => {
@@ -107,8 +112,8 @@ describe("localized MyIndie banner definitions", () => {
     const svg = banner && createMyIndieBannerSvg(banner);
 
     expect(svg).toContain('<rect x="62" y="96" width="16" height="16"');
-    expect(svg).toContain('<path d="M 1008 318 L 1022 294 L 1036 318 Z"');
-    expect(svg).toContain('<image x="300" y="296" width="160" height="74"');
+    expect(svg).toContain('<path d="M 1124 500 L 1138 476 L 1152 500 Z"');
+    expect(svg).toContain(`<image x="${MASCOT_LAYOUT.x}" y="${MASCOT_LAYOUT.y}"`);
     expect(svg).toContain('href="data:image/png;base64,');
     expect(MASCOT_LAYOUT.x).toBeGreaterThanOrEqual(SAFE_AREA_X);
     expect(MASCOT_LAYOUT.x + MASCOT_LAYOUT.width).toBeLessThanOrEqual(SAFE_AREA_RIGHT);

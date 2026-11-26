@@ -1,0 +1,21 @@
+{
+  "roundId": "2026-12",
+  "syncedAt": "2026-11-26T12:49:04.860Z",
+  "stats": {
+    "registrationsCount": 0,
+    "submissionsCount": 0,
+    "providers": [
+      {
+        "provider": "itch",
+        "participantsCount": 0,
+        "submissionsCount": 0
+      },
+      {
+        "provider": "myindie",
+        "participantsCount": 0,
+        "submissionsCount": 0
+      }
+    ]
+  },
+  "games": []
+}

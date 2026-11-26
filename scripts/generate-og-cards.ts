@@ -56,6 +56,9 @@ export function createCardSvg(card: OgCard): string {
   const accent = escapeXml(card.accent);
   const challengeLabel = escapeXml(getTranslations(card.locale).myIndie.challengeLabel);
   const month = escapeXml(formatArtworkMonth(card));
+  const illustration = card.illustrationDataUri
+    ? `<image x="845" y="109" width="300" height="300" href="${card.illustrationDataUri}" />`
+    : "";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <defs>
@@ -76,7 +79,7 @@ export function createCardSvg(card: OgCard): string {
 
   <text x="68" y="548" fill="#9a988e" font-family="${ARTWORK_FONTS.mono}" font-size="18" letter-spacing="3">${month}</text>
   <text x="1134" y="566" fill="${accent}" font-family="${ARTWORK_FONTS.mono}" font-size="18" letter-spacing="2" text-anchor="end">${escapeXml(card.tagline)}</text>
-  <text x="1180" y="485" fill="${accent}" fill-opacity="0.08" font-family="${ARTWORK_FONTS.background}" font-size="270" font-weight="800" letter-spacing="-24" text-anchor="end">${escapeXml(card.giantLabel)}</text>
+  <text x="1180" y="485" fill="${accent}" fill-opacity="0.08" font-family="${ARTWORK_FONTS.background}" font-size="270" font-weight="800" letter-spacing="-24" text-anchor="end">${escapeXml(card.giantLabel)}</text>${illustration}
   <text x="1130" y="548" fill="#f2efe5" fill-opacity="0.35" font-family="${ARTWORK_FONTS.mono}" font-size="16" letter-spacing="2" text-anchor="end">${escapeXml(card.roundNumber)}</text>
 </svg>`;
 }

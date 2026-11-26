@@ -98,8 +98,9 @@ npm run build       # production static build
 npm run preview     # просмотр production build
 npm run generate:og # пересоздать все локализованные OG-карточки
 npm run generate:myindie # пересоздать все локализованные MyIndie-баннеры
+npm run generate:itch # пересоздать обложки itch.io для раундов с иллюстрациями
 npm run generate:theme -- --round 2 # создать карточку темы выбранного раунда
-npm run generate:artwork # пересоздать OG-карточки и MyIndie-баннеры
+npm run generate:artwork # пересоздать OG-карточки, баннеры MyIndie и обложки itch.io
 ```
 
 Добавьте `--locale en` или `--locale ru`, чтобы создать карточку на одном языке. Без этого генератор темы создаёт обе локализации в `public/themes/`.
@@ -175,7 +176,7 @@ OG-карточки, MyIndie-баннеры и карточки объявлен
 
 Для выбора используются `getActiveRound`, `getRegistrationOpenRound` и существующий `getFinishedRounds`. Первые две функции возвращают независимые сущности, поэтому текущий раунд может оставаться активным, пока регистрация на следующий уже открыта.
 
-Запускайте `npm run generate:og` после изменения списка раундов: команда создаёт PNG размером `1200×630` для каждого языка и раунда в `public/og/en/` и `public/og/ru/`. `npm run generate:myindie` создаёт баннеры `1200×400` с центральной safe area `700×400` в `public/myindie/en/` и `public/myindie/ru/`. `npm run generate:artwork` запускает оба генератора. Генераторы работают только от конфигурации и не принимают ручные параметры artwork.
+Запускайте `npm run generate:og` после изменения списка раундов. Команда создаёт PNG размером 1200×630 для каждого языка и раунда в `public/og/en/` и `public/og/ru/`. `npm run generate:myindie` создаёт баннеры 1400×600 с центральной безопасной зоной шириной 700 px в `public/myindie/en/` и `public/myindie/ru/`. Чтобы добавить иллюстрацию на OG-карточки и баннеры раунда, сохраните PNG с прозрачным фоном в `scripts/assets/round-artwork/round-NNN.png`. Для раундов с иллюстрацией команда `npm run generate:itch` создаёт английскую обложку 630×500 в `public/itch/`. `npm run generate:artwork` запускает все три генератора.
 
 Порядок добавления:
 
@@ -228,7 +229,7 @@ Workflow находится в `.github/workflows/deploy.yml` и запуска�
 - вручную через `workflow_dispatch`;
 - по расписанию каждые три часа.
 
-Он генерирует локализованные OG-карточки и MyIndie-баннеры, выполняет проверку, sync, static build и deploy.
+Он генерирует локализованные OG-карточки, баннеры MyIndie и обложки itch.io, проверяет проект, синхронизирует данные, собирает и публикует сайт.
 
 После push в GitHub:
 

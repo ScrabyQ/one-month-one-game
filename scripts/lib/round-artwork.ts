@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+
 import { jams } from "../../src/config/jams";
 import { getJamContent, getTranslations, SUPPORTED_LOCALES } from "../../src/lib/i18n";
 import { formatRoundNumber } from "../../src/lib/i18n/formatters";
@@ -18,6 +20,7 @@ export interface RoundArtwork {
   tagline: string;
   giantLabel: string;
   accent: string;
+  illustrationDataUri?: string;
 }
 
 export function getRoundArtwork(round: JamRound, locale: Locale): RoundArtwork {
@@ -26,6 +29,10 @@ export function getRoundArtwork(round: JamRound, locale: Locale): RoundArtwork {
   const presentation = getRoundPresentation(round, locale);
   const roundNumber = formatRoundNumber(round.round);
   const roundLabel = translations.og.roundLabel(roundNumber);
+  const illustrationPath = new URL(`../assets/round-artwork/round-${roundNumber}.png`, import.meta.url);
+  const illustrationDataUri = existsSync(illustrationPath)
+    ? `data:image/png;base64,${readFileSync(illustrationPath).toString("base64")}`
+    : undefined;
 
   return {
     locale,
@@ -39,6 +46,7 @@ export function getRoundArtwork(round: JamRound, locale: Locale): RoundArtwork {
     tagline: translations.og.tagline,
     giantLabel: roundLabel,
     accent: presentation.accent,
+    illustrationDataUri,
   };
 }
 
