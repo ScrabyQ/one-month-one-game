@@ -143,21 +143,19 @@ export const jams: JamRound[] = [
       en: {
         title: "One Month — One Game",
         monthLabel: "December 2026",
-        theme: "To be announced",
-        themeAnnouncement: "The theme has yet to be announced",
+        theme: "New Year Rush",
         description:
           "A small ongoing challenge for game developers. Make and finish one game in a month.",
       },
       ru: {
         title: "Один месяц — одна игра",
         monthLabel: "Декабрь 2026",
-        theme: "Будет объявлена",
-        themeAnnouncement: "Тема пока не объявлена",
+        theme: "Новогодняя суета",
         description:
           "Небольшой постоянный челлендж для разработчиков игр. Сделай и закончи одну игру за месяц.",
       },
     },
-    themeState: "pending",
+    themeState: "announced",
     startsAt: "2026-12-05T01:00:32+03:00",
     endsAt: "2027-01-01T01:10:11+03:00",
     registrationStartsAt: "2026-11-26T00:00:00+03:00",
